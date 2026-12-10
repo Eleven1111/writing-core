@@ -1,0 +1,259 @@
+{
+  "themes": {
+    "fresh-green": {
+      "name": "清新绿",
+      "primary": "#16a34a",
+      "text": "#1e293b",
+      "heading": "#0f172a",
+      "hl_bg": "#d4fc79",
+      "hl_text": "#15803d",
+      "soft_bg": "#f0fdf4",
+      "card_text": "#166534",
+      "muted": "#475569",
+      "border": "#cbd5e0",
+      "shadow_rgb": "22,163,74",
+      "page_bg": "#ffffff"
+    },
+    "tech-blue": {
+      "name": "科技蓝",
+      "primary": "#2563eb",
+      "text": "#1e293b",
+      "heading": "#0f172a",
+      "hl_bg": "#dbeafe",
+      "hl_text": "#1d4ed8",
+      "soft_bg": "#eff6ff",
+      "card_text": "#1e40af",
+      "muted": "#475569",
+      "border": "#cbd5e0",
+      "shadow_rgb": "37,99,235",
+      "page_bg": "#ffffff"
+    },
+    "business-gold": {
+      "name": "商务黑金",
+      "primary": "#b45309",
+      "text": "#292524",
+      "heading": "#1c1917",
+      "hl_bg": "#fef3c7",
+      "hl_text": "#92400e",
+      "soft_bg": "#fffbeb",
+      "card_text": "#78350f",
+      "muted": "#57534e",
+      "border": "#d6d3d1",
+      "shadow_rgb": "180,83,9",
+      "page_bg": "#ffffff"
+    },
+    "vivid-orange": {
+      "name": "活力橙",
+      "primary": "#ea580c",
+      "text": "#1e293b",
+      "heading": "#0f172a",
+      "hl_bg": "#ffedd5",
+      "hl_text": "#c2410c",
+      "soft_bg": "#fff7ed",
+      "card_text": "#9a3412",
+      "muted": "#475569",
+      "border": "#cbd5e0",
+      "shadow_rgb": "234,88,12",
+      "page_bg": "#ffffff"
+    },
+    "elegant-purple": {
+      "name": "优雅紫",
+      "primary": "#7c3aed",
+      "text": "#1e293b",
+      "heading": "#0f172a",
+      "hl_bg": "#ede9fe",
+      "hl_text": "#6d28d9",
+      "soft_bg": "#f5f3ff",
+      "card_text": "#5b21b6",
+      "muted": "#475569",
+      "border": "#cbd5e0",
+      "shadow_rgb": "124,58,237",
+      "page_bg": "#ffffff"
+    },
+    "china-red": {
+      "name": "中国红",
+      "primary": "#dc2626",
+      "text": "#292524",
+      "heading": "#1c1917",
+      "hl_bg": "#fee2e2",
+      "hl_text": "#b91c1c",
+      "soft_bg": "#fef2f2",
+      "card_text": "#991b1b",
+      "muted": "#57534e",
+      "border": "#d6d3d1",
+      "shadow_rgb": "220,38,38",
+      "page_bg": "#ffffff"
+    },
+    "blush-pink": {
+      "name": "少女粉",
+      "primary": "#db2777",
+      "text": "#1e293b",
+      "heading": "#0f172a",
+      "hl_bg": "#fce7f3",
+      "hl_text": "#be185d",
+      "soft_bg": "#fdf2f8",
+      "card_text": "#9d174d",
+      "muted": "#475569",
+      "border": "#cbd5e0",
+      "shadow_rgb": "219,39,119",
+      "page_bg": "#ffffff"
+    },
+    "minimal-mono": {
+      "name": "极简黑白",
+      "primary": "#111827",
+      "text": "#374151",
+      "heading": "#111827",
+      "hl_bg": "#f3f4f6",
+      "hl_text": "#111827",
+      "soft_bg": "#f9fafb",
+      "card_text": "#1f2937",
+      "muted": "#6b7280",
+      "border": "#d1d5db",
+      "shadow_rgb": "17,24,39",
+      "page_bg": "#ffffff"
+    },
+    "paper-songti": {
+      "name": "纸感宋韵",
+      "primary": "#8c2f2f",
+      "text": "#2b2b2b",
+      "heading": "#2b2b2b",
+      "hl_bg": "#f4f1ea",
+      "hl_text": "#8c2f2f",
+      "soft_bg": "#f4f1ea",
+      "card_text": "#2b2b2b",
+      "muted": "#a08c6a",
+      "border": "#e8e2d4",
+      "shadow_rgb": "140,47,47",
+      "page_bg": "#fffdf8"
+    }
+  },
+  "styles": {
+    "soft-card": {
+      "name": "柔和卡片风",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "12px",
+      "shadow_alpha": 0.10
+    },
+    "neo-brutalism": {
+      "name": "新粗野主义",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "0px",
+      "override": {
+        "primary": "#000000",
+        "heading": "#000000",
+        "hl_bg": "#ffde59",
+        "hl_text": "#000000",
+        "soft_bg": "#ffffff",
+        "card_text": "#000000"
+      }
+    },
+    "vaporwave": {
+      "name": "蒸汽波",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "12px",
+      "exclusive_palette": {
+        "primary": "#b967ff",
+        "text": "#2d2d44",
+        "heading": "#1a1a2e",
+        "hl_bg": "#ffe6f7",
+        "hl_text": "#b967ff",
+        "soft_bg": "#f7ecff",
+        "card_text": "#2d2d44",
+        "muted": "#6b6b8d",
+        "border": "#01cdfe",
+        "shadow_rgb": "1,205,254",
+        "page_bg": "#ffffff"
+      }
+    },
+    "swiss": {
+      "name": "瑞士国际主义",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "0px"
+    },
+    "guofeng": {
+      "name": "国风雅致",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "'Songti SC', 'STSong', 'SimSun', Georgia, serif",
+      "radius": "4px",
+      "exclusive_palette": {
+        "primary": "#9e2b25",
+        "text": "#2b2b2b",
+        "heading": "#2b2b2b",
+        "hl_bg": "#f4ebe1",
+        "hl_text": "#9e2b25",
+        "soft_bg": "#f5efe6",
+        "card_text": "#2b2b2b",
+        "muted": "#6b7a80",
+        "border": "#a8763e",
+        "shadow_rgb": "168,118,62",
+        "page_bg": "#faf6f0"
+      }
+    },
+    "retro-terminal": {
+      "name": "复古终端",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "Menlo, Consolas, 'Courier New', monospace",
+      "radius": "6px",
+      "exclusive_palette": {
+        "primary": "#00c853",
+        "text": "#1e293b",
+        "heading": "#0d1117",
+        "hl_bg": "#e6f9ed",
+        "hl_text": "#008f39",
+        "soft_bg": "#0d1117",
+        "card_text": "#e6edf3",
+        "muted": "#8b949e",
+        "border": "#30363d",
+        "shadow_rgb": "0,229,255",
+        "page_bg": "#ffffff"
+      }
+    },
+    "memphis": {
+      "name": "孟菲斯",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "20px 4px 20px 4px",
+      "exclusive_palette": {
+        "primary": "#ee4266",
+        "text": "#1a1a1a",
+        "heading": "#1a1a1a",
+        "hl_bg": "#ffd23f",
+        "hl_text": "#1a1a1a",
+        "soft_bg": "#ffffff",
+        "card_text": "#1a1a1a",
+        "muted": "#540d6e",
+        "border": "#1a1a1a",
+        "shadow_rgb": "255,210,63",
+        "page_bg": "#ffffff"
+      }
+    },
+    "editorial": {
+      "name": "杂志编辑风",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "'Songti SC', 'STSong', Georgia, serif",
+      "radius": "0px"
+    },
+    "soft-gradient": {
+      "name": "渐变玻璃感",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "16px"
+    },
+    "landing": {
+      "name": "官网落地页",
+      "font_sans": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "font_head": "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "radius": "20px"
+    },
+    "paper": {
+      "name": "纸感宋韵（克制非虚构）",
+      "font_sans": "'Songti SC', 'SimSun', Georgia, serif",
+      "font_head": "'Songti SC', 'SimSun', Georgia, serif",
+      "radius": "0px"
+    }
+  }
+}

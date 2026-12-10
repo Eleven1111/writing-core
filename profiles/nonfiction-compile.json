@@ -1,0 +1,32 @@
+{
+  "id": "nonfiction-compile",
+  "name": "深度非虚构编译 / 白描分析稿",
+  "description": "X 推文/外文观点与研究文章的中文编译（作者退后，主线=原作者结论，重克制白话与事实溯源）。",
+  "gate_b_modes": ["B1", "B2"],
+  "exemplar": "exemplars/nonfiction-compile.md",
+  "hard_rules": [
+    "O1: 推文编译首句即推文本身（谁、何时、发/翻出了什么、核心判断），不晒赞转数。",
+    "T1/T10: 主标题承载核心主张；小标题<=15字白话，硬动词+反差，概括全节各段首句。",
+    "S1: 不按原帖清单逐条复述，按论证链重组；只读各节首句能串成完整论证。",
+    "L1/L10: 遮住原文能当中文原创读；原文反转/自嘲/画面（妙笔）需在中文做出同等效果。",
+    "L2/L3: 归属/数量词起句<=30%；对举/转折套路句<=2处；引号/@handle/数字须可溯源。"
+  ],
+  "linter_flags": {
+    "check_provenance": true,
+    "check_weekday": true,
+    "check_forbid_return": true,
+    "check_ai_slop": true,
+    "check_task_leaks": true,
+    "check_attribution_opener": true,
+    "max_attr_ratio": 0.30,
+    "check_contrast": true,
+    "max_contrast": 2,
+    "check_time_conflict": true,
+    "check_weak_ending": true,
+    "check_headings_ai_repeat": true,
+    "check_narrative_jargon": false,
+    "check_dining_table_jargon": false,
+    "check_placeholders": false,
+    "check_ad_law": false
+  }
+}

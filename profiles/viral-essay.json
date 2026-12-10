@@ -1,0 +1,29 @@
+{
+  "id": "viral-essay",
+  "name": "公众号爆款评论体（B1–B10）",
+  "description": "仅在用户明确要求高传播自媒体爆款风时启用（作者台前强判断、高低反差开篇、个案分类、红线：禁个案偷换群体与无数据俯视）。",
+  "gate_b_modes": ["B1", "B2"],
+  "exemplar": "exemplars/nonfiction-compile.md",
+  "hard_rules": [
+    "B1-B4: 高低反差开篇 + 直接对读者说话 + 前3段反直觉事实带出处 + 先立错觉再翻转。",
+    "B7-B10: 强画面强判断小标题 + 贯穿大比喻 + 真实可查引经据典 + 回应与我何干落点。",
+    "五大红线：禁个案偷换群体（须附数据）、禁无事实俯视、禁历史类比当结论、禁替读者强下结论不翻转、不是…而是<=2处。"
+  ],
+  "linter_flags": {
+    "check_provenance": true,
+    "check_weekday": true,
+    "check_forbid_return": true,
+    "check_ai_slop": true,
+    "check_task_leaks": true,
+    "check_attribution_opener": false,
+    "check_contrast": true,
+    "max_contrast": 2,
+    "check_time_conflict": true,
+    "check_weak_ending": false,
+    "check_headings_ai_repeat": false,
+    "check_narrative_jargon": false,
+    "check_dining_table_jargon": false,
+    "check_placeholders": false,
+    "check_ad_law": false
+  }
+}

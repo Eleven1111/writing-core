@@ -1,0 +1,29 @@
+{
+  "id": "new-yorker-profile",
+  "name": "《纽约客》人物特稿 / 故事体非虚构",
+  "description": "长篇人物特稿或具完整时间线与事件弧线的故事体非虚构（允许叙事长短句变化与正常书面连词，严禁心理分析黑话与未核实直引）。",
+  "gate_b_modes": ["B1", "B2"],
+  "exemplar": "exemplars/new-yorker-profile.md",
+  "hard_rules": [
+    "场景开篇：具体言行错位或反常细节切入，前3段交出人物身份与全文追问的主线。",
+    "严禁分析术语泄漏（如大五人格/Big Five/生成机制/ACH矩阵/一阶证据），全部译为具体行为与场景。",
+    "严禁虚构天气、神态与内心独白；低置信推测在对应句旁用口语软化词，评分/证伪放文末关于这篇文章。",
+    "保留叙事节奏（允许长句铺陈后接极短句，不机械限死多'的'或书面'与'）。"
+  ],
+  "linter_flags": {
+    "check_provenance": true,
+    "check_weekday": true,
+    "check_forbid_return": true,
+    "check_ai_slop": true,
+    "check_task_leaks": true,
+    "check_attribution_opener": false,
+    "check_contrast": false,
+    "check_time_conflict": true,
+    "check_weak_ending": false,
+    "check_headings_ai_repeat": false,
+    "check_narrative_jargon": true,
+    "check_dining_table_jargon": false,
+    "check_placeholders": false,
+    "check_ad_law": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "news-report",
+  "name": "新闻报道 / 事件扩写",
+  "description": "以一手外媒报道为主角的新闻或事故扩写（首句大白话事件或反差水花，口语画面节标题，事实并置显荒诞）。",
+  "gate_b_modes": ["B1", "B2"],
+  "exemplar": "exemplars/nonfiction-compile.md",
+  "hard_rules": [
+    "O2/O8: 首句用大白话讲清谁、为了什么、做了什么，或用独立成立的反差判断破题（媒体名放第二段）。",
+    "O7: 推文仅转述外媒报道时，以原报道为主角，推文作者不进正文。",
+    "T8: 节标题用口语有画面的论断，单节可用前后对照，不铺成全篇句式。",
+    "35类: 断言强度与证据严格相称；涉指控往回收，豹尾前边界段<=2句。"
+  ],
+  "linter_flags": {
+    "check_provenance": true,
+    "check_weekday": true,
+    "check_forbid_return": true,
+    "check_ai_slop": true,
+    "check_task_leaks": true,
+    "check_attribution_opener": false,
+    "max_attr_ratio": 0.35,
+    "check_contrast": true,
+    "max_contrast": 2,
+    "check_time_conflict": true,
+    "check_weak_ending": true,
+    "check_headings_ai_repeat": true,
+    "check_narrative_jargon": false,
+    "check_dining_table_jargon": false,
+    "check_placeholders": false,
+    "check_ad_law": false
+  }
+}

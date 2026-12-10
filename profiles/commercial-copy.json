@@ -1,0 +1,29 @@
+{
+  "id": "commercial-copy",
+  "name": "高转化商业文案",
+  "description": "品牌宣言、Tagline、社交短文案、电商详情页与转化长文案（语体先行，Schwartz 5阶与9大风格原子驱动）。",
+  "gate_b_modes": ["B2"],
+  "exemplar": "exemplars/commercial-copy.md",
+  "hard_rules": [
+    "语体先行：Tagline/宣言走极简零度诗意；详情页/B2B长文保持完整因果链，不强行拆碎句。",
+    "物理实测视觉证言 + 前置盗雷法（1项非质量类边界+物理归因+劝退不匹配人群）。",
+    "严禁编造检测读数或用户证言；无实测数据时改写现象或标明待补实测。",
+    "公开正文严禁残留占位符与内部交付卡。"
+  ],
+  "linter_flags": {
+    "check_provenance": false,
+    "check_weekday": true,
+    "check_forbid_return": true,
+    "check_ai_slop": true,
+    "check_task_leaks": true,
+    "check_attribution_opener": false,
+    "check_contrast": false,
+    "check_time_conflict": false,
+    "check_weak_ending": false,
+    "check_headings_ai_repeat": false,
+    "check_narrative_jargon": false,
+    "check_dining_table_jargon": false,
+    "check_placeholders": true,
+    "check_ad_law": true
+  }
+}
