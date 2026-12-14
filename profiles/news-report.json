@@ -19,7 +19,7 @@
     "check_attribution_opener": false,
     "max_attr_ratio": 0.35,
     "check_contrast": true,
-    "max_contrast": 2,
+    "max_contrast": 3,
     "check_time_conflict": true,
     "check_weak_ending": true,
     "check_headings_ai_repeat": true,

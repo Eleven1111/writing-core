@@ -172,3 +172,52 @@ def test_benign_control_passes_cleanly(tmp_path: Path):
     )
     res = _run_lint(draft, "new-yorker-profile")
     assert res.returncode == 0, res.stdout
+
+
+def test_contrasts_above_limit_warn_not_block(tmp_path: Path):
+    draft = tmp_path / "contrasts.md"
+    draft.write_text(
+        "# 标题\n\n"
+        "这不是工具问题而是流程问题。\n\n"
+        "并非技术不行而是组织太慢。\n\n"
+        "与其空喊口号不如先跑一轮。\n\n"
+        "不怕模型犯错怕的是无人验收。\n",
+        encoding="utf-8",
+    )
+    res = _run_lint(draft, "nonfiction-compile")
+    assert res.returncode == 0, res.stdout
+    assert "[WARN]  TOO_MANY_CONTRASTS" in res.stdout
+
+
+def test_everyday_word_paibanbiao_not_blocked_in_xhs(tmp_path: Path):
+    draft = tmp_path / "xhs_ok.md"
+    draft.write_text(
+        "# 周末值班再也不混乱\n\n"
+        "以前每次群里发排班表，大家都要来回翻半天聊天记录。\n",
+        encoding="utf-8",
+    )
+    res = _run_lint(draft, "xhs-note")
+    assert res.returncode == 0, res.stdout
+    assert "[PASS]" in res.stdout
+
+
+def test_light_verb_threshold_warn_only_at_three_or_more(tmp_path: Path):
+    quiet = tmp_path / "lv_quiet.md"
+    quiet.write_text(
+        "# 标题\n\n"
+        "团队先对系统进行优化，再由值班人员予以回复。\n",
+        encoding="utf-8",
+    )
+    res_q = _run_lint(quiet, "nonfiction-compile")
+    assert res_q.returncode == 0, res_q.stdout
+    assert "WEAK_LIGHT_VERB" not in res_q.stdout
+
+    noisy = tmp_path / "lv_noisy.md"
+    noisy.write_text(
+        "# 标题\n\n"
+        "团队先对系统进行优化，接着对结果进行评估，最后予以回复。\n",
+        encoding="utf-8",
+    )
+    res_n = _run_lint(noisy, "nonfiction-compile")
+    assert res_n.returncode == 0, res_n.stdout
+    assert "[WARN]  WEAK_LIGHT_VERB" in res_n.stdout

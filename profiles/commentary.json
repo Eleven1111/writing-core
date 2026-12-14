@@ -7,7 +7,7 @@
   "hard_rules": [
     "G1: 默认评论体，作者出场围绕为什么这么说、证据多硬、站不站得住立判断（若报告有完整事件弧线按 2026-11-04 改用故事体）。",
     "G5: 作者或开发方与被评主体有直接利益关系时文末注明，并双向核查是否偏向。",
-    "L2/L3: 归属起句<=30%（禁写通稿式逐句 X 说）；对举句<=2处。",
+    "L2/L3: 归属起句<=30%（禁写通稿式逐句 X 说）；禁模板化对举复读（>3处须复查）。",
     "断言强度不强于证据：单源/只知行为不知动机一律降一档；涉指控写平衡段落。"
   ],
   "linter_flags": {
@@ -19,7 +19,7 @@
     "check_attribution_opener": true,
     "max_attr_ratio": 0.30,
     "check_contrast": true,
-    "max_contrast": 2,
+    "max_contrast": 3,
     "check_time_conflict": true,
     "check_weak_ending": true,
     "check_headings_ai_repeat": true,

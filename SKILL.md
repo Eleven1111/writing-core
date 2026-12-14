@@ -22,6 +22,12 @@ license: MIT
 | `commercial-copy` | 品牌宣言、Tagline、电商转化长短文 | **仅 B2 金鱼窗冷读** | `mc-copy` |
 | `viral-essay` | 自媒体爆款评论体 B1–B10（仅用户明说） | B1 + B2 | `miaobishenghua` |
 
+## 1.5 自明与精准标尺（底线 vs 修辞准入门槛）
+
+详参 [`references/precision-protocol.md`](references/precision-protocol.md)：
+- **`invariant`（硬底线）**：事实溯源、禁止悬空解码（遮住原文仍懂）、L3 抽象判断必落 L2/L1 锚点、动词力度不越证据边界、禁物理失配动宾与混喻。
+- **`craft_gate`（修辞准入门槛）**：成语、用典、隐喻、对举**禁滥用、不禁善用**——比白话多赚「压缩力 / 画面温度 / 结构呼应」中至少两项且一秒解码即放行；零增益套话直接删除。
+
 ## 2. 动笔前 1 页紧凑契约（≤2 KB）
 
 1. **选题来源**：外部事件用一手抓包；原创/日更从“摩擦三元组”选题，禁写工作流水账。

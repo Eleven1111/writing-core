@@ -110,9 +110,10 @@ FORBIDDEN_NARRATIVE_JARGON: tuple[str, ...] = (
 # XHS dining-table engineering jargon & textbook listicle
 DINING_TABLE_JARGON: tuple[str, ...] = (
     "尺度污染", "哑铃型工作流", "负控回归", "确定性剥离",
-    "四道硬闸", "排班表", "Kix SVG", "状态机",
+    "四道硬闸", "Kix SVG", "状态机",
 )
 _TEXTBOOK_LISTICLE_RE = re.compile(r"第一种.{0,200}第二种.{0,200}第三种", re.S)
+_LIGHT_VERB_RE = re.compile(r"(?:进行|予以)[\u4e00-\u9fff]{2,4}")
 
 # Commercial copy placeholders & ad-law absolutes
 _PLACEHOLDER_RE = re.compile(r"\{待补[^}\n]*\}|\b(?:TODO|TBD)\b")
@@ -450,9 +451,9 @@ def lint_document(
                 )
             )
 
-    # 7. Binary contrast count
+    # 7. Binary contrast count (warning only; guards against repetitive templates)
     if flags.get("check_contrast"):
-        max_c = int(flags.get("max_contrast", 2))
+        max_c = int(flags.get("max_contrast", 3))
         contrast_hits: list[str] = []
         for para in doc.paragraphs:
             scrubbed = _strip_quoted_examples(para)
@@ -464,10 +465,10 @@ def lint_document(
         if len(contrast_hits) > max_c:
             issues.append(
                 Issue(
-                    "blocker",
+                    "warning",
                     "TOO_MANY_CONTRASTS",
                     "body",
-                    f"对举转折句 {len(contrast_hits)} 处 > 上限 {max_c}: {contrast_hits[:3]}",
+                    f"对举转折句较多（{len(contrast_hits)} 处 > 建议上限 {max_c}），请复查是否存在句式同构/模板化: {contrast_hits[:3]}",
                 )
             )
 
@@ -529,6 +530,24 @@ def lint_document(
             cnt = sum(kw in h for h in all_h)
             if cnt >= 4:
                 issues.append(Issue("warning", "HEADING_TOPIC_REPEAT", "headings", f"「{kw}」出现在 {cnt} 个标题中"))
+
+    # 12. Bureaucratic light-verb density (warning when >= 3 hits across body)
+    if flags.get("check_light_verbs", True):
+        lv_hits: list[str] = []
+        for para in doc.paragraphs:
+            scrubbed = _strip_quoted_examples(para)
+            if not scrubbed:
+                continue
+            lv_hits.extend(_LIGHT_VERB_RE.findall(scrubbed))
+        if len(lv_hits) >= 3:
+            issues.append(
+                Issue(
+                    "warning",
+                    "WEAK_LIGHT_VERB",
+                    "body",
+                    f"万能轻动词偏多（{len(lv_hits)} 处），建议压成实义动词: {lv_hits[:4]}",
+                )
+            )
 
     return doc, issues
 
