@@ -1,4 +1,5 @@
 """Tests for taste.jsonl migration and compiled rule views."""
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -11,6 +12,14 @@ def test_taste_jsonl_has_at_least_63_entries_including_nov_and_dec():
     taste_file = ROOT / "taste.jsonl"
     lines = [l for l in taste_file.read_text(encoding="utf-8").splitlines() if l.strip()]
     assert len(lines) >= 63
+    entries = [json.loads(l) for l in lines]
+    for e in entries:
+        assert e.get("rule_type") in {"invariant", "craft_gate"}, f"{e.get('id')} missing valid rule_type"
+    by_id = {e["id"]: e for e in entries}
+    assert by_id["T022"]["active"] is False
+    assert by_id["T022"].get("superseded_by") == "T040"
+    assert by_id["T040"]["rule_type"] == "craft_gate"
+
     joined = "\n".join(lines)
     assert "2026-11-04" in joined
     assert "2026-12-06" in joined
@@ -27,6 +36,7 @@ def test_compile_taste_build_and_stats():
     )
     assert res.returncode == 0, res.stderr
     assert "total=" in res.stdout
+    assert "rule_types=" in res.stdout
     for prof in (
         "nonfiction-compile",
         "commentary",
@@ -38,8 +48,15 @@ def test_compile_taste_build_and_stats():
     ):
         compiled = ROOT / "compiled" / f"rules_{prof}.md"
         assert compiled.is_file()
-        assert compiled.stat().st_size > 200
+        size = compiled.stat().st_size
+        assert 200 < size <= 16000, f"{compiled.name} unexpected size {size}B"
+        txt = compiled.read_text(encoding="utf-8")
+        assert "自明与精准四维标尺" in txt
+
+    nonfiction_rules = (ROOT / "compiled" / "rules_nonfiction-compile.md").read_text(encoding="utf-8")
+    assert "修辞准入门槛" in nonfiction_rules
     xhs_rules = (ROOT / "compiled" / "rules_xhs-note.md").read_text(encoding="utf-8")
+    assert "修辞准入门槛" in xhs_rules
     assert "情绪在场" in xhs_rules
     assert "语言精度" in xhs_rules
     assert "T028" in xhs_rules

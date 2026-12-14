@@ -6,10 +6,10 @@
   "exemplar": "exemplars/nonfiction-compile.md",
   "hard_rules": [
     "O1: 推文编译首句即推文本身（谁、何时、发/翻出了什么、核心判断），不晒赞转数。",
-    "T1/T10: 主标题承载核心主张；小标题<=15字白话，硬动词+反差，概括全节各段首句。",
+    "T1/T10: 主标题承载核心主张；小标题<=15字，以白话硬动词+反差为基准，允许精准自明的用典或隐喻（禁空洞套话成语与猜谜意象），概括全节各段首句。",
     "S1: 不按原帖清单逐条复述，按论证链重组；只读各节首句能串成完整论证。",
     "L1/L10: 遮住原文能当中文原创读；原文反转/自嘲/画面（妙笔）需在中文做出同等效果。",
-    "L2/L3: 归属/数量词起句<=30%；对举/转折套路句<=2处；引号/@handle/数字须可溯源。"
+    "L2/L3: 归属/数量词起句<=30%；禁全篇同构的对举/转折套路句（>3处须复查）；引号/@handle/数字须可溯源。"
   ],
   "linter_flags": {
     "check_provenance": true,
@@ -20,7 +20,7 @@
     "check_attribution_opener": true,
     "max_attr_ratio": 0.30,
     "check_contrast": true,
-    "max_contrast": 2,
+    "max_contrast": 3,
     "check_time_conflict": true,
     "check_weak_ending": true,
     "check_headings_ai_repeat": true,

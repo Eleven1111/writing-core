@@ -26,6 +26,7 @@ COMPILED_DIR = ROOT / "compiled"
 
 VALID_LAYERS = ("goal", "structure", "visual", "acceptance")
 VALID_SEVERITIES = ("hard", "candidate")
+VALID_RULE_TYPES = ("invariant", "craft_gate")
 
 
 def load_profiles() -> dict[str, dict[str, Any]]:
@@ -78,6 +79,20 @@ def find_similar_candidates(new_rule: str, new_genres: list[str], existing: list
     return matches
 
 
+_STATUS_NOISE_RE = re.compile(r"（(?:unconfirmed|单次，未确认)[^）]*）")
+
+
+def _clean_summary(text: str, max_len: int, keep_check: bool) -> str:
+    """Compact rule text for compiled genre cards while stripping status boilerplate."""
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    cleaned = _STATUS_NOISE_RE.sub("", cleaned).strip()
+    if not keep_check:
+        cleaned = cleaned.split("检验：")[0].strip()
+    if len(cleaned) > max_len:
+        cleaned = cleaned[: max_len - 3] + "..."
+    return cleaned
+
+
 def build_compiled_views(
     entries: list[dict[str, Any]],
     profiles: dict[str, dict[str, Any]],
@@ -91,8 +106,20 @@ def build_compiled_views(
             for e in entries
             if e.get("active", True) and (gid in e.get("genres", []) or "all" in e.get("genres", []))
         ]
-        hard = [e for e in active if e.get("severity") == "hard"]
-        cand = [e for e in active if e.get("severity") != "hard"]
+        hard_inv = [
+            e
+            for e in active
+            if e.get("rule_type", "invariant") == "invariant" and e.get("severity") == "hard"
+        ]
+        craft_gates = sorted(
+            (e for e in active if e.get("rule_type") == "craft_gate"),
+            key=lambda e: (0 if e.get("severity") == "hard" else 1, e["id"]),
+        )
+        cand_inv = [
+            e
+            for e in active
+            if e.get("rule_type", "invariant") == "invariant" and e.get("severity") != "hard"
+        ]
 
         lines: list[str] = [
             f"# {prof['name']}（`{gid}`）品味精简规则卡",
@@ -104,22 +131,38 @@ def build_compiled_views(
         for r in prof.get("hard_rules", []):
             lines.append(f"- {r}")
 
-        lines.extend(["", f"## 【硬】跨任务已确认规则（{len(hard)} 条，违反即阻断）"])
-        if hard:
-            for e in hard:
-                summary = re.sub(r"\s+", " ", e["rule"]).strip()
-                if len(summary) > 150:
-                    summary = summary[:147] + "..."
+        lines.extend(
+            [
+                "",
+                "## 自明与精准四维标尺（详参 `references/precision-protocol.md`）",
+                "- **零悬空解码**：术语、引号词、隐喻与用典须在当前语境下 1 秒一步解码出所指与判断；解码卡壳即补前置事实跳板或落回实指。",
+                "- **高判低落（L4→L1）**：L4 空洞大词禁裸奔；任何 L3 抽象判断须在同段/紧邻句内落到 L2 可观测行为或 L1 物理物件与数字。",
+                "- **动词中心与断言边界**：消灭万能轻动词（进行/予以+抽象名词），压成实义动词；动词力度与证据边界严丝合缝（读取≠泄露、绕过≠攻破），跨界意象保持单一物理同源。",
+                "- **修辞双层增益**：成语、用典、隐喻、对举不搞一刀切禁用，但须比白话多赚「压缩力 / 画面温度 / 结构呼应」中至少两项；换白话零损失即删。",
+            ]
+        )
+
+        lines.extend(["", f"## 【底线】跨任务已确认硬规（{len(hard_inv)} 条，违反即阻断）"])
+        if hard_inv:
+            for e in hard_inv:
+                summary = _clean_summary(e["rule"], 190, keep_check=True)
                 lines.append(f"- **[{e['id']}｜{e['layer']}｜{e['date']}]** {summary}")
         else:
             lines.append("- （暂无新增条目，守住底座硬门禁即可）")
 
-        lines.extend(["", f"## 【单次/候选】速查（{len(cand)} 条；完整原文见 `taste.jsonl`）"])
-        if cand:
-            for e in cand:
-                summary = re.sub(r"\s+", " ", e["rule"]).split("检验：")[0].strip()
-                if len(summary) > 110:
-                    summary = summary[:107] + "..."
+        lines.extend(["", f"## 【修辞准入门槛】禁滥用、不禁善用（{len(craft_gates)} 条；达标即亮点）"])
+        if craft_gates:
+            for e in craft_gates:
+                summary = _clean_summary(e["rule"], 190, keep_check=True)
+                sev_tag = "【硬门槛】" if e.get("severity") == "hard" else ""
+                lines.append(f"- {sev_tag}[{e['id']}｜{e['layer']}｜{e['date']}] {summary}")
+        else:
+            lines.append("- （无）")
+
+        lines.extend(["", f"## 【单次/候选】速查（{len(cand_inv)} 条；完整原文见 `taste.jsonl`）"])
+        if cand_inv:
+            for e in cand_inv:
+                summary = _clean_summary(e["rule"], 110, keep_check=False)
                 lines.append(f"- [{e['id']}｜{e['layer']}｜{e['date']}] {summary}")
         else:
             lines.append("- （无）")
@@ -138,6 +181,7 @@ def add_entry(
     trigger: str,
     scope: str = "",
     severity: str = "candidate",
+    rule_type: str = "invariant",
     date_str: str | None = None,
     path: Path = TASTE_PATH,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -145,6 +189,8 @@ def add_entry(
         raise ValueError(f"layer must be one of {VALID_LAYERS}, got {layer!r}")
     if severity not in VALID_SEVERITIES:
         raise ValueError(f"severity must be one of {VALID_SEVERITIES}, got {severity!r}")
+    if rule_type not in VALID_RULE_TYPES:
+        raise ValueError(f"rule_type must be one of {VALID_RULE_TYPES}, got {rule_type!r}")
     existing = load_taste_entries(path)
     next_num = len(existing) + 1
     entry_id = f"T{next_num:03d}"
@@ -156,6 +202,7 @@ def add_entry(
         "scope": scope or f"doc·{','.join(genres)}",
         "genres": genres,
         "severity": severity,
+        "rule_type": rule_type,
         "rule": rule.strip(),
         "trigger": trigger.strip(),
         "active": True,
@@ -174,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--genres", default="", help="Comma-separated profile IDs or 'all'")
     parser.add_argument("--scope", default="", help="Human-readable scope tag")
     parser.add_argument("--severity", choices=VALID_SEVERITIES, default="candidate")
+    parser.add_argument("--rule-type", choices=VALID_RULE_TYPES, default="invariant")
     parser.add_argument("--rule", default="", help="Testable rule statement")
     parser.add_argument("--trigger", default="", help="User feedback trigger")
     parser.add_argument("--date", default=None, help="YYYY-MM-DD (default: today)")
@@ -197,6 +245,7 @@ def main(argv: list[str] | None = None) -> int:
             trigger=args.trigger or "user feedback",
             scope=args.scope,
             severity=args.severity,
+            rule_type=args.rule_type,
             date_str=args.date,
         )
         print(f"[OK] Appended {entry['id']} to {TASTE_PATH}")
@@ -219,7 +268,11 @@ def main(argv: list[str] | None = None) -> int:
         inactive = [e for e in entries if not e.get("active", True)]
         by_layer = Counter(e["layer"] for e in entries)
         by_sev = Counter(e["severity"] for e in active)
-        print(f"[STATS] total={len(entries)} active={len(active)} inactive={len(inactive)} layers={dict(by_layer)} severity={dict(by_sev)}")
+        by_type = Counter(e.get("rule_type", "invariant") for e in active)
+        print(
+            f"[STATS] total={len(entries)} active={len(active)} inactive={len(inactive)} "
+            f"layers={dict(by_layer)} severity={dict(by_sev)} rule_types={dict(by_type)}"
+        )
 
     return 0
 

@@ -14,8 +14,8 @@ Runs entirely on Python 3.12+ standard library under `python3 -I` with zero thir
 2. **Curated Positive Golden Exemplars (`exemplars/*.md`)**
    - Raises the writing ceiling by showing concrete structural moves, authentic voice, and minimal anti-example calibrations instead of flooding the prompt with negative prose rules.
 3. **Structured Taste Ledger (`taste.jsonl` + `scripts/compile_taste.py`)**
-   - Single Source of Truth (SSOT) append-only JSONL ledger organized by failure layer (`goal`, `structure`, `visual`, `acceptance`), severity (`hard`, `candidate`), and genre scope.
-   - Automatically detects overlapping candidate rules (3-gram Jaccard similarity >= 0.45) and compiles compact, per-genre rule cards (`compiled/rules_<genre>.md`).
+   - Single Source of Truth (SSOT) append-only JSONL ledger organized by failure layer (`goal`, `structure`, `visual`, `acceptance`), severity (`hard`, `candidate`), rule type (`invariant` hard floors vs. `craft_gate` rhetorical quality gates), and genre scope.
+   - Automatically detects overlapping candidate rules (3-gram Jaccard similarity >= 0.45) and compiles compact, per-genre rule cards (`compiled/rules_<genre>.md`) together with the 4-dimension precision protocol (`references/precision-protocol.md`).
 4. **High-Precision Deterministic Linter (`scripts/lint_draft.py`)**
    - Checks only verifiable invariants with ultra-low false positives:
      - 6-shingle verbatim quote provenance & `@handle` verification against source files
@@ -113,6 +113,8 @@ writing-core/
 ├── assets/
 │   └── wechat_design_tokens.json   # 9 themes x 11 visual style design tokens
 ├── profiles/                       # 7 genre configs (hard_rules, gate_b_modes, linter_flags)
+├── references/
+│   └── precision-protocol.md       # 4-dimension self-evidence & lexical precision standard
 ├── compiled/                       # Auto-generated compact rule cards per genre
 ├── exemplars/                      # Positive golden samples & anti-example calibrations
 ├── scripts/
