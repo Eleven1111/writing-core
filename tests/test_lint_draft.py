@@ -240,3 +240,12 @@ def test_xhs_custom_target(tmp_path):
         assert result.returncode == code, result.stdout
     assert _run_lint(draft, "essay").returncode == 0
     assert _run_lint(draft, "essay", "--target-chars", "400").returncode == 2
+
+
+def test_help_shows_xhs_tolerance_without_a_draft():
+    result = subprocess.run(
+        [sys.executable, "-I", str(LINTER), "--help"], capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+    assert "--target-chars" in result.stdout
+    assert "±15%" in result.stdout and "±15%%" not in result.stdout

@@ -583,7 +583,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="High-precision deterministic writing linter")
     parser.add_argument("draft", help="Path to draft .md or .html")
     parser.add_argument("--profile", default="nonfiction-compile", help="Genre profile id (default: nonfiction-compile)")
-    parser.add_argument("--target-chars", type=int, help="XHS body character target (default 400, ±15%)")
+    parser.add_argument("--target-chars", type=int, help="XHS body character target (default 400, ±15%%)")
     parser.add_argument("--sources", nargs="*", default=[], help="Source files (auto-discovers in draft dir if omitted)")
     parser.add_argument("--forbid", default="", help="Optional 禁回清单.md path")
     parser.add_argument("--json", action="store_true", help="Output JSON instead of text")
