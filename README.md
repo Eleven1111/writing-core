@@ -9,7 +9,9 @@ Runs entirely on Python 3.12+ standard library under `python3 -I` with zero thir
 ## Feature Overview
 
 1. **Genre Routing & Per-Genre Rule Cards (`profiles/*.json` → `compiled/rules_<genre>.md`)**
-   - Supports 9 distinct genres: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, and `podcast-dialogue`. Exemplar cards load by default via the C method (one short cue from `cues/<profile>.txt`, fluency first) rather than full checklists.
+   - Supports 9 distinct genres: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, and `podcast-dialogue`.
+   - `essay` and `xhs-note` default to the original C method. Select one card from `exemplars/<profile>.md` and distill its mood into about 90 Chinese characters for this draft.
+   - `podcast-dialogue` and the other six genres default to the optimized C method. Select one prewritten line from `cues/<profile>.txt`. Use only one method per draft unless the user explicitly requests otherwise.
    - Routes verification cleanly between **Mode B1** (fact & logic audit) and **Mode B2** (goldfish cold-read, voice/emotion warmth, and verb/metaphor precision audit), so casual notes are never crushed by newsroom rigor and profiles never leak analytical jargon.
 2. **Curated Positive Golden Exemplars (`exemplars/*.md`)**
    - Raises the writing ceiling by showing concrete structural moves, authentic voice, and minimal anti-example calibrations instead of flooding the prompt with negative prose rules.
@@ -31,7 +33,7 @@ Runs entirely on Python 3.12+ standard library under `python3 -I` with zero thir
 
 ## Design Philosophy
 
-- **Positive Exemplars Lift the Ceiling**: LLMs write flatter prose when buried in 20+ KB of "don't do X" lists. Each task loads only the matching compact rule card + genre exemplar (`<= 5–8 KB`).
+- **Positive Exemplars Lift the Ceiling**: LLMs write flatter prose when buried in 20+ KB of "don't do X" lists. Pair the genre rules with the single drafting prompt selected by [genre routing](SKILL.md).
 - **Deterministic Code Holds the Floor**: Provenance, weekdays, forbidden-return phrases, inline HTML tags, and WeChat `<span leaf="">` rules live in pure Python CLI scripts (`python3 -I`), eliminating LLM formatting hallucinations and wasted review turns.
 - **Emotion & Precision Together**: For conversational genres (`xhs-note`, `commercial-copy`), pre-draft contracts lock an explicit emotional arc + reader state per section, while independent cold-read review audits *both* human warmth and verb-object physical precision before light trimming. For XHS, meet the length range first. Only then consider an optional trim of up to 10% within range.
 
