@@ -10,7 +10,7 @@ license: MIT
 
 ## 1. 文体路由与按需加载（每次只加载 ≤5 KB）
 
-动笔前先选定 `profile`，只读对应的 `compiled/rules_<profile>.md` 与 `exemplars/<profile>.md`：
+动笔前先选定 `profile`，加载对应的 `compiled/rules_<profile>.md`。标注卡**默认走 C 法**：每稿只从 `exemplars/<profile>.md`（或 craft 经典）取一张最相关的卡，只喂约 90 字的意境与气质转述，不喂招式清单，prompt 明示流畅优先、一气呵成、不展示技巧不逐项打卡；全量卡只在用户明说、或写完后拿卡当镜子照改最弱一处时用（依据：实测判定全量卡加载让文章机械无流畅感，两轮人工盲评 6 题 C 法胜 4、散文 2/2，故 C 法为默认；模型评审 30 组带卡胜 28 的量表缺流畅感一项，不作加载方式依据）：
 
 | `profile` | 适用场景 | Gate B 模式 | 领域前端 |
 |---|---|---|---|
@@ -21,12 +21,15 @@ license: MIT
 | `xhs-note` | 小红书实战干货笔记（禁走 B1/老推敲） | **仅 B2 金鱼窗冷读(-10%)** | `xhs-note` |
 | `commercial-copy` | 品牌宣言、Tagline、电商转化长短文 | **仅 B2 金鱼窗冷读** | `mc-copy` |
 | `viral-essay` | 自媒体爆款评论体 B1–B10（仅用户明说） | B1 + B2 | `miaobishenghua` |
+| `essay` | 散文与个人随笔 | B1 事实逻辑 + B2 冷读 | — |
+| `podcast-dialogue` | 播客对谈稿 | B1 事实逻辑 + B2 冷读 | — |
 
 ## 1.5 自明与精准标尺（底线 vs 修辞准入门槛）
 
 详参 [`references/precision-protocol.md`](references/precision-protocol.md)：
 - **`invariant`（硬底线）**：事实溯源、禁止悬空解码（遮住原文仍懂）、L3 抽象判断必落 L2/L1 锚点、动词力度不越证据边界、禁物理失配动宾与混喻。
 - **`craft_gate`（修辞准入门槛）**：成语、用典、隐喻、对举**禁滥用、不禁善用**——比白话多赚「压缩力 / 画面温度 / 结构呼应」中至少两项且一秒解码即放行；零增益套话直接删除。
+- **craft 层经典（年代放开）**：精准、逻辑、节奏三维卡在 [`exemplars/craft-classics.md`](exemplars/craft-classics.md)（汪曾祺、阿城、王小波、鲁迅），不进 profile 路由，按 C 法取用：哪维是本稿短板就取那张卡的意境转述喂入，只学气质不抄文风。
 
 ## 2. 动笔前 1 页紧凑契约（≤2 KB）
 

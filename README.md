@@ -9,7 +9,7 @@ Runs entirely on Python 3.12+ standard library under `python3 -I` with zero thir
 ## Feature Overview
 
 1. **Genre Routing & Per-Genre Rule Cards (`profiles/*.json` → `compiled/rules_<genre>.md`)**
-   - Supports 7 distinct genres: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, and `viral-essay`.
+   - Supports 9 distinct genres: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, `podcast-dialogue`, `essay`, and `podcast-dialogue`. Exemplar cards load by default via the C method (one card's mood/essence only, ~90 chars, fluency first) rather than full checklists.
    - Routes verification cleanly between **Mode B1** (fact & logic audit) and **Mode B2** (goldfish cold-read, voice/emotion warmth, and verb/metaphor precision audit), so casual notes are never crushed by newsroom rigor and profiles never leak analytical jargon.
 2. **Curated Positive Golden Exemplars (`exemplars/*.md`)**
    - Raises the writing ceiling by showing concrete structural moves, authentic voice, and minimal anti-example calibrations instead of flooding the prompt with negative prose rules.
@@ -67,7 +67,7 @@ python3 -I scripts/lint_draft.py <draft.md|draft.html> \
   [--forbid 禁回清单.md] \
   [--json]
 ```
-- **Profiles**: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`
+- **Profiles**: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, `podcast-dialogue`
 - **Exit codes**: `0` = pass (no blockers), `1` = blocker(s) found, `2` = invalid arguments or missing files.
 
 ### 2. `scripts/render_wechat.py` — WeChat Inline-HTML Compiler
@@ -112,7 +112,7 @@ writing-core/
 ├── taste.jsonl                     # Structured SSOT taste ledger (JSONL)
 ├── assets/
 │   └── wechat_design_tokens.json   # 9 themes x 11 visual style design tokens
-├── profiles/                       # 7 genre configs (hard_rules, gate_b_modes, linter_flags)
+├── profiles/                       # 9 genre configs (hard_rules, gate_b_modes, linter_flags)
 ├── references/
 │   └── precision-protocol.md       # 4-dimension self-evidence & lexical precision standard
 ├── compiled/                       # Auto-generated compact rule cards per genre
