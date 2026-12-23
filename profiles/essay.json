@@ -1,1 +1,39 @@
-{"description":"散文与个人随笔（依据 exemplars/essay.md 两卡：龙应台《目送》、李娟《冬牧场》；一条意象线、留白气口、情绪弧推进，作者在场但不抒情套话）。","exemplar":"exemplars/essay.md","gate_b_modes":["B1","B2"],"hard_rules":["E1 意象线：全篇只立一条主意象线串联场景，同一意象在不同阶段复现且每复现含义加重一层；无真实材料不硬凑复现，重复不成排比抒情。","E2 留白气口：长句铺场景、短句落判断，段落之间留气口；情绪到顶时收住不多加议论，豹尾意象推到极致即停，多一句泄气；不升华不总结也可以收尾。","E3 情绪弧：开头先摆动作或进现场（体感先于观点，不交代缘起不定调），中段靠日常重复与细微变化推进，尊严与幽默藏细节不点题，结尾情绪由读者走完最后一步。","E4 精准实词：动词与物件的精准优先，抽象感受先落可触摸物件与具体动作（L3 钉 L2/L1）；换概括词画面塌陷即不合格；金句靠细节密度浮上来，不造金句。","E5 禁抒情套话：禁无场景的感慨、田园抒情与野生感表面模仿；无身体记忆与现场经验时先进入现场再写，不借长句细节装抒情。"],"id":"essay","linter_flags":{"check_ad_law":false,"check_ai_slop":true,"check_attribution_opener":false,"check_contrast":true,"check_dining_table_jargon":false,"check_forbid_return":true,"check_headings_ai_repeat":false,"check_narrative_jargon":false,"check_placeholders":false,"check_provenance":true,"check_task_leaks":true,"check_time_conflict":true,"check_weak_ending":false,"check_weekday":true,"max_attr_ratio":0.3,"max_contrast":3},"name":"散文与个人随笔"}
+{
+  "description": "散文与个人随笔，依材料选择叙事或议论。",
+  "exemplar": "exemplars/essay.md",
+  "gate_b_modes": [
+    "B1",
+    "B2"
+  ],
+  "hard_rules": [
+    "E1 非虚构不补造经历、对白或身体感受。材料不足时保留空白，虚构练习按约定写。",
+    "E2 用词与事实相符，区分亲见、转述与猜测。"
+  ],
+  "id": "essay",
+  "linter_flags": {
+    "check_ad_law": false,
+    "check_ai_slop": true,
+    "check_attribution_opener": false,
+    "check_contrast": true,
+    "check_dining_table_jargon": false,
+    "check_forbid_return": true,
+    "check_headings_ai_repeat": false,
+    "check_narrative_jargon": false,
+    "check_placeholders": false,
+    "check_provenance": true,
+    "check_task_leaks": true,
+    "check_time_conflict": true,
+    "check_weak_ending": false,
+    "check_weekday": true,
+    "max_attr_ratio": 0.3,
+    "max_contrast": 3
+  },
+  "name": "散文与个人随笔",
+  "preferences": [
+    "具体动作能表达的感受，少加空泛评语。允许幽默、议论、直抒胸臆和自然停笔。"
+  ],
+  "techniques": [
+    "回忆可借意象复现，也可由零散片段并置。没有材料就不凑呼应。",
+    "可从动作、问题或判断起笔。长短句、转折与留白随内容走，不预设结尾。"
+  ]
+}

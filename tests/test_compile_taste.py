@@ -63,3 +63,16 @@ def test_compile_taste_build_and_stats():
     assert "T041" not in xhs_rules
     assert "T042" not in xhs_rules
     assert "T043" not in xhs_rules
+
+
+def test_cues_and_essay_rule_levels():
+    for name in [p.stem for p in (ROOT / "profiles").glob("*.json")] + ["craft-classics"]:
+        rows = (ROOT / "cues" / f"{name}.txt").read_text(encoding="utf-8").splitlines()
+        assert rows
+        for row in rows:
+            label, cue = row.split("｜", 1)
+            assert label and 0 < len(cue) <= 90
+    essay = (ROOT / "compiled" / "rules_essay.md").read_text(encoding="utf-8")
+    hard, rest = essay.split("## 写作偏好")
+    assert "不补造" in hard and "意象复现" not in hard
+    assert "意象复现" in rest.split("## 可选技法")[1]

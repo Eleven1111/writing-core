@@ -9,7 +9,7 @@ Runs entirely on Python 3.12+ standard library under `python3 -I` with zero thir
 ## Feature Overview
 
 1. **Genre Routing & Per-Genre Rule Cards (`profiles/*.json` → `compiled/rules_<genre>.md`)**
-   - Supports 9 distinct genres: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, `podcast-dialogue`, `essay`, and `podcast-dialogue`. Exemplar cards load by default via the C method (one card's mood/essence only, ~90 chars, fluency first) rather than full checklists.
+   - Supports 9 distinct genres: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, and `podcast-dialogue`. Exemplar cards load by default via the C method (one short cue from `cues/<profile>.txt`, fluency first) rather than full checklists.
    - Routes verification cleanly between **Mode B1** (fact & logic audit) and **Mode B2** (goldfish cold-read, voice/emotion warmth, and verb/metaphor precision audit), so casual notes are never crushed by newsroom rigor and profiles never leak analytical jargon.
 2. **Curated Positive Golden Exemplars (`exemplars/*.md`)**
    - Raises the writing ceiling by showing concrete structural moves, authentic voice, and minimal anti-example calibrations instead of flooding the prompt with negative prose rules.
@@ -33,7 +33,7 @@ Runs entirely on Python 3.12+ standard library under `python3 -I` with zero thir
 
 - **Positive Exemplars Lift the Ceiling**: LLMs write flatter prose when buried in 20+ KB of "don't do X" lists. Each task loads only the matching compact rule card + genre exemplar (`<= 5–8 KB`).
 - **Deterministic Code Holds the Floor**: Provenance, weekdays, forbidden-return phrases, inline HTML tags, and WeChat `<span leaf="">` rules live in pure Python CLI scripts (`python3 -I`), eliminating LLM formatting hallucinations and wasted review turns.
-- **Emotion & Precision Together**: For conversational genres (`xhs-note`, `commercial-copy`), pre-draft contracts lock an explicit emotional arc + reader state per section, while independent cold-read review audits *both* human warmth and verb-object physical precision before any light trimming (`0%–10%` ceiling).
+- **Emotion & Precision Together**: For conversational genres (`xhs-note`, `commercial-copy`), pre-draft contracts lock an explicit emotional arc + reader state per section, while independent cold-read review audits *both* human warmth and verb-object physical precision before light trimming. For XHS, meet the length range first. Only then consider an optional trim of up to 10% within range.
 
 ---
 
@@ -57,17 +57,20 @@ ln -s /path/to/writing-core ~/.claude/skills/writing-core
 
 ---
 
+See the [three-task writing comparison](evaluations/pr2.md) for drafts, editorial preferences and limitations.
+
 ## CLI & API Reference
 
 ### 1. `scripts/lint_draft.py` — Deterministic Draft Linter
 ```bash
 python3 -I scripts/lint_draft.py <draft.md|draft.html> \
-  [--profile nonfiction-compile] \
+  [--profile nonfiction-compile] [--target-chars N] \
   [--sources source1.txt source2.md] \
   [--forbid 禁回清单.md] \
   [--json]
 ```
 - **Profiles**: `nonfiction-compile`, `commentary`, `news-report`, `new-yorker-profile`, `xhs-note`, `commercial-copy`, `viral-essay`, `essay`, `podcast-dialogue`
+- **XHS length**: `--profile xhs-note` blocks outside 340–460 characters by default. Use `--target-chars 200` for 170–230. Only XHS accepts this positive integer. The count matches `stats.chars` (parsed body without whitespace, including punctuation, excluding title and parsed headings).
 - **Exit codes**: `0` = pass (no blockers), `1` = blocker(s) found, `2` = invalid arguments or missing files.
 
 ### 2. `scripts/render_wechat.py` — WeChat Inline-HTML Compiler
@@ -116,6 +119,8 @@ writing-core/
 ├── references/
 │   └── precision-protocol.md       # 4-dimension self-evidence & lexical precision standard
 ├── compiled/                       # Auto-generated compact rule cards per genre
+├── cues/                           # One short pre-draft cue per line
+├── evaluations/                    # Writing comparisons and limitations
 ├── exemplars/                      # Positive golden samples & anti-example calibrations
 ├── scripts/
 │   ├── compile_taste.py            # Taste ledger manager & Markdown compiler

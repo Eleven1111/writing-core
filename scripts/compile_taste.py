@@ -128,8 +128,11 @@ def build_compiled_views(
             "",
             "## 底座硬门禁（Profile Hard Rules）",
         ]
-        for r in prof.get("hard_rules", []):
-            lines.append(f"- {r}")
+        lines.extend(f"- {r}" for r in prof.get("hard_rules", []))
+        for key, title in (("preferences", "写作偏好"), ("techniques", "可选技法（可不用）")):
+            if prof.get(key):
+                lines.extend(["", f"## {title}"])
+                lines.extend(f"- {r}" for r in prof[key])
 
         lines.extend(
             [

@@ -8,9 +8,15 @@ license: MIT
 
 > 目标：**正向金样本拉高上限，确定性脚本守住底线，双闸单轮快速收敛。**
 
-## 1. 文体路由与按需加载（每次只加载 ≤5 KB）
+## 1. 文体路由与按需加载（长文件按 ≤5 KB 分段读取）
 
-动笔前先选定 `profile`，加载对应的 `compiled/rules_<profile>.md`。标注卡**默认走 C 法**：每稿只从 `exemplars/<profile>.md`（或 craft 经典）取一张最相关的卡，只喂约 90 字的意境与气质转述，不喂招式清单，prompt 明示流畅优先、一气呵成、不展示技巧不逐项打卡；全量卡只在用户明说、或写完后拿卡当镜子照改最弱一处时用（依据：实测判定全量卡加载让文章机械无流畅感，两轮人工盲评 6 题 C 法胜 4、散文 2/2，故 C 法为默认；模型评审 30 组带卡胜 28 的量表缺流畅感一项，不作加载方式依据）：
+动笔前只加载所选 `compiled/rules_<profile>.md`。C 法先查看提示标签（示例见下），选最贴题的一行，流畅优先，不逐项打卡。不合适可跳过。完整 `exemplars/` 仅在明确要求或写后复查最弱一处时读取，不照抄原句。用户指定原版 C 法时，改从完整样本自选一张并转述约 90 字，跳过短提示。两种方式的[小样本对照](evaluations/pr2.md)未显示短提示普遍占优。
+
+```sh
+# 以随笔为例。只列标签，再按行取一条提示
+awk -F '｜' '{print NR, $1}' cues/essay.txt
+sed -n '4p' cues/essay.txt
+```
 
 | `profile` | 适用场景 | Gate B 模式 | 领域前端 |
 |---|---|---|---|
@@ -18,7 +24,7 @@ license: MIT
 | `commentary` | 公司/CEO 声明、报告、论战评论体 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` |
 | `news-report` | 新闻报道、事故扩写 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` |
 | `new-yorker-profile` | 《纽约客》人物特稿 / 故事体非虚构 | B1 事实逻辑 + B2 冷读 | `public-figure-profiler` |
-| `xhs-note` | 小红书实战干货笔记（禁走 B1/老推敲） | **仅 B2 金鱼窗冷读(-10%)** | `xhs-note` |
+| `xhs-note` | 小红书实战干货笔记（禁走 B1/老推敲） | **仅 B2 冷读，字数优先** | `xhs-note` |
 | `commercial-copy` | 品牌宣言、Tagline、电商转化长短文 | **仅 B2 金鱼窗冷读** | `mc-copy` |
 | `viral-essay` | 自媒体爆款评论体 B1–B10（仅用户明说） | B1 + B2 | `miaobishenghua` |
 | `essay` | 散文与个人随笔 | B1 事实逻辑 + B2 冷读 | — |
@@ -29,9 +35,11 @@ license: MIT
 详参 [`references/precision-protocol.md`](references/precision-protocol.md)：
 - **`invariant`（硬底线）**：事实溯源、禁止悬空解码（遮住原文仍懂）、L3 抽象判断必落 L2/L1 锚点、动词力度不越证据边界、禁物理失配动宾与混喻。
 - **`craft_gate`（修辞准入门槛）**：成语、用典、隐喻、对举**禁滥用、不禁善用**——比白话多赚「压缩力 / 画面温度 / 结构呼应」中至少两项且一秒解码即放行；零增益套话直接删除。
-- **craft 层经典（年代放开）**：精准、逻辑、节奏三维卡在 [`exemplars/craft-classics.md`](exemplars/craft-classics.md)（汪曾祺、阿城、王小波、鲁迅），不进 profile 路由，按 C 法取用：哪维是本稿短板就取那张卡的意境转述喂入，只学气质不抄文风。
+- **经典技法**可改从 `cues/craft-classics.txt` 取一条，不叠加。小红书写后查作者语气用 `exemplars/xhs-author.md`，查平台结构用 `exemplars/xhs-note.md`。
 
 ## 2. 动笔前 1 页紧凑契约（≤2 KB）
+
+散文允许自由结构，不强制情绪弧、分节或豹尾金句。小红书契约另记目标字数，默认 400，非默认值传给 lint 的 `--target-chars`。
 
 1. **选题来源**：外部事件用一手抓包；原创/日更从“摩擦三元组”选题，禁写工作流水账。
 2. **4 行契约**：`目标读者` / `划停理由` / `读后位移` / `红队挑刺（最可能被喷的点与对策）`。
