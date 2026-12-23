@@ -8,27 +8,43 @@ license: MIT
 
 > 目标：**正向金样本拉高上限，确定性脚本守住底线，双闸单轮快速收敛。**
 
-## 1. 文体路由与按需加载（每次只加载 ≤5 KB）
+## 1. 文体路由与按需加载（长文件按 ≤5 KB 分段读取）
 
-动笔前先选定 `profile`，只读对应的 `compiled/rules_<profile>.md` 与 `exemplars/<profile>.md`：
+先选文体，读取对应的 `compiled/rules_<profile>.md`，再按下表选择写前材料。用户明确指定版本时以用户要求为准。每稿只用一种方式，流畅优先，不照抄原句，不逐项展示技巧。
 
-| `profile` | 适用场景 | Gate B 模式 | 领域前端 |
-|---|---|---|---|
-| `nonfiction-compile` | X 推文/外文研究观点白描编译 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` |
-| `commentary` | 公司/CEO 声明、报告、论战评论体 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` |
-| `news-report` | 新闻报道、事故扩写 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` |
-| `new-yorker-profile` | 《纽约客》人物特稿 / 故事体非虚构 | B1 事实逻辑 + B2 冷读 | `public-figure-profiler` |
-| `xhs-note` | 小红书实战干货笔记（禁走 B1/老推敲） | **仅 B2 金鱼窗冷读(-10%)** | `xhs-note` |
-| `commercial-copy` | 品牌宣言、Tagline、电商转化长短文 | **仅 B2 金鱼窗冷读** | `mc-copy` |
-| `viral-essay` | 自媒体爆款评论体 B1–B10（仅用户明说） | B1 + B2 | `miaobishenghua` |
+- **原版 C 法**（散文、小红书）从 `exemplars/<profile>.md` 选一张最贴题的卡，结合本次素材现场转述约 90 字的意境与气质。起草时只用这段转述，跳过 `cues/`，不带入整张卡或技法清单。
+- **优化版 C 法**（播客及其余文体）先列出 `cues/<profile>.txt` 的标签，再只取最贴题的一行。不合适可跳过，写前不加载完整范文。
+
+两种方式都可在写后查完整样本，只改最弱一处。默认选择参考[三题写作对照](evaluations/pr2.md)。
+
+```sh
+# 播客研究解读示例，先列标签，再取第一行
+awk -F '｜' '{print NR, $1}' cues/podcast-dialogue.txt
+sed -n '1p' cues/podcast-dialogue.txt
+```
+
+| `profile` | 适用场景 | Gate B 模式 | 领域前端 | 默认写前方式 |
+|---|---|---|---|---|
+| `nonfiction-compile` | X 推文/外文研究观点白描编译 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` | 优化版 C 法 |
+| `commentary` | 公司/CEO 声明、报告、论战评论体 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` | 优化版 C 法 |
+| `news-report` | 新闻报道、事故扩写 | B1 事实逻辑 + B2 冷读 | `miaobishenghua` | 优化版 C 法 |
+| `new-yorker-profile` | 《纽约客》人物特稿 / 故事体非虚构 | B1 事实逻辑 + B2 冷读 | `public-figure-profiler` | 优化版 C 法 |
+| `xhs-note` | 小红书实战干货笔记（禁走 B1/老推敲） | **仅 B2 冷读，字数优先** | `xhs-note` | 原版 C 法 |
+| `commercial-copy` | 品牌宣言、Tagline、电商转化长短文 | **仅 B2 金鱼窗冷读** | `mc-copy` | 优化版 C 法 |
+| `viral-essay` | 自媒体爆款评论体 B1–B10（仅用户明说） | B1 + B2 | `miaobishenghua` | 优化版 C 法 |
+| `essay` | 散文与个人随笔 | B1 事实逻辑 + B2 冷读 | — | 原版 C 法 |
+| `podcast-dialogue` | 播客对谈稿 | B1 事实逻辑 + B2 冷读 | — | 优化版 C 法 |
 
 ## 1.5 自明与精准标尺（底线 vs 修辞准入门槛）
 
 详参 [`references/precision-protocol.md`](references/precision-protocol.md)：
 - **`invariant`（硬底线）**：事实溯源、禁止悬空解码（遮住原文仍懂）、L3 抽象判断必落 L2/L1 锚点、动词力度不越证据边界、禁物理失配动宾与混喻。
 - **`craft_gate`（修辞准入门槛）**：成语、用典、隐喻、对举**禁滥用、不禁善用**——比白话多赚「压缩力 / 画面温度 / 结构呼应」中至少两项且一秒解码即放行；零增益套话直接删除。
+- **经典技法**可替换文体样本，不叠加。原版从 `exemplars/craft-classics.md` 选一张转述，优化版从 `cues/craft-classics.txt` 取一条。小红书写后查作者语气用 `exemplars/xhs-author.md`，查平台结构用 `exemplars/xhs-note.md`。
 
 ## 2. 动笔前 1 页紧凑契约（≤2 KB）
+
+散文允许自由结构，不强制情绪弧、分节或豹尾金句。小红书契约另记目标字数，默认 400，非默认值传给 lint 的 `--target-chars`。
 
 1. **选题来源**：外部事件用一手抓包；原创/日更从“摩擦三元组”选题，禁写工作流水账。
 2. **4 行契约**：`目标读者` / `划停理由` / `读后位移` / `红队挑刺（最可能被喷的点与对策）`。

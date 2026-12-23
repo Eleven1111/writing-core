@@ -1,0 +1,39 @@
+{
+  "description": "散文与个人随笔，依材料选择叙事或议论。",
+  "exemplar": "exemplars/essay.md",
+  "gate_b_modes": [
+    "B1",
+    "B2"
+  ],
+  "hard_rules": [
+    "E1 非虚构不补造经历、对白或身体感受。材料不足时保留空白，虚构练习按约定写。",
+    "E2 用词与事实相符，区分亲见、转述与猜测。"
+  ],
+  "id": "essay",
+  "linter_flags": {
+    "check_ad_law": false,
+    "check_ai_slop": true,
+    "check_attribution_opener": false,
+    "check_contrast": true,
+    "check_dining_table_jargon": false,
+    "check_forbid_return": true,
+    "check_headings_ai_repeat": false,
+    "check_narrative_jargon": false,
+    "check_placeholders": false,
+    "check_provenance": true,
+    "check_task_leaks": true,
+    "check_time_conflict": true,
+    "check_weak_ending": false,
+    "check_weekday": true,
+    "max_attr_ratio": 0.3,
+    "max_contrast": 3
+  },
+  "name": "散文与个人随笔",
+  "preferences": [
+    "具体动作能表达的感受，少加空泛评语。允许幽默、议论、直抒胸臆和自然停笔。"
+  ],
+  "techniques": [
+    "回忆可借意象复现，也可由零散片段并置。没有材料就不凑呼应。",
+    "可从动作、问题或判断起笔。长短句、转折与留白随内容走，不预设结尾。"
+  ]
+}

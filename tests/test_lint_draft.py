@@ -43,7 +43,7 @@ def test_clean_samples_across_profiles_pass_with_zero_warnings(tmp_path: Path):
             "前两天盯完一版短片剧本，我看着台词差点笑出声——两个同事在工位碰头，开口却像念会议纪要。\n\n"
             "## 先撤字数限制，再摆物件\n\n"
             "把桌上空纸箱和旧电脑写清楚，人物自然会把不需要的背景省掉。\n",
-            [],
+            ["--target-chars", "70"],
         ),
         "commercial-copy": (
             "# 桌面无线充电底座\n\n"
@@ -196,7 +196,7 @@ def test_everyday_word_paibanbiao_not_blocked_in_xhs(tmp_path: Path):
         "以前每次群里发排班表，大家都要来回翻半天聊天记录。\n",
         encoding="utf-8",
     )
-    res = _run_lint(draft, "xhs-note")
+    res = _run_lint(draft, "xhs-note", "--target-chars", "24")
     assert res.returncode == 0, res.stdout
     assert "[PASS]" in res.stdout
 
@@ -221,3 +221,22 @@ def test_light_verb_threshold_warn_only_at_three_or_more(tmp_path: Path):
     res_n = _run_lint(noisy, "nonfiction-compile")
     assert res_n.returncode == 0, res_n.stdout
     assert "[WARN]  WEAK_LIGHT_VERB" in res_n.stdout
+
+
+@pytest.mark.parametrize("size,expected", [(339, 1), (340, 0), (460, 0), (461, 1), (560, 1)])
+def test_xhs_body_range(tmp_path, size, expected):
+    draft = tmp_path / "note.md"
+    draft.write_text("# 标题\n## 小节\n" + "字 " * (size - 1) + "。", encoding="utf-8")
+    result = _run_lint(draft, "xhs-note")
+    assert result.returncode == expected
+    assert ("BODY_LENGTH" in result.stdout) == bool(expected)
+
+
+def test_xhs_custom_target(tmp_path):
+    draft = tmp_path / "note.html"
+    draft.write_text("<h1>标题</h1><p>" + "字" * 100 + "</p>", encoding="utf-8")
+    for target, code in [(87, 0), (86, 1), (117, 0), (118, 1), (0, 2), (-1, 2)]:
+        result = _run_lint(draft, "xhs-note", "--target-chars", str(target), "--json")
+        assert result.returncode == code, result.stdout
+    assert _run_lint(draft, "essay").returncode == 0
+    assert _run_lint(draft, "essay", "--target-chars", "400").returncode == 2

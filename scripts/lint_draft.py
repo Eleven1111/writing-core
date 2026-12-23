@@ -137,6 +137,10 @@ class DocParts:
     raw_body: str
     is_html: bool
 
+    @property
+    def body_chars(self) -> int:
+        return len(re.sub(r"\s+", "", self.raw_body))
+
 
 def load_profile(profile_id: str) -> dict[str, Any]:
     path = PROFILES_DIR / f"{profile_id}.json"
@@ -309,6 +313,12 @@ def lint_document(
     doc = parse_draft(draft_path)
     flags = profile.get("linter_flags", {})
     issues: list[Issue] = []
+
+    if target := flags.get("target_chars"):
+        lower, upper = (85 * target + 99) // 100, 115 * target // 100
+        if not lower <= doc.body_chars <= upper:
+            issues.append(Issue("blocker", "BODY_LENGTH", "body",
+                                f"正文 {doc.body_chars} 字，目标 {target} 字，需在 {lower}–{upper} 字内"))
 
     # 1. Provenance (quotes, @handles, date-weekdays)
     if flags.get("check_provenance") and sources:
@@ -555,7 +565,7 @@ def lint_document(
 def format_report(doc: DocParts, issues: list[Issue], profile_id: str) -> str:
     blockers = [i for i in issues if i.severity == "blocker"]
     warnings = [i for i in issues if i.severity == "warning"]
-    chars = len(re.sub(r"\s+", "", doc.raw_body))
+    chars = doc.body_chars
     lines = [
         f"[STATS] profile={profile_id} | {chars} chars | {len(doc.headings)} sections | "
         f"{len(doc.paragraphs)} paras | {len(doc.sentences)} sents | blockers={len(blockers)} warnings={len(warnings)}"
@@ -573,6 +583,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="High-precision deterministic writing linter")
     parser.add_argument("draft", help="Path to draft .md or .html")
     parser.add_argument("--profile", default="nonfiction-compile", help="Genre profile id (default: nonfiction-compile)")
+    parser.add_argument("--target-chars", type=int, help="XHS body character target (default 400, ±15%)")
     parser.add_argument("--sources", nargs="*", default=[], help="Source files (auto-discovers in draft dir if omitted)")
     parser.add_argument("--forbid", default="", help="Optional 禁回清单.md path")
     parser.add_argument("--json", action="store_true", help="Output JSON instead of text")
@@ -583,6 +594,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not draft_path.is_file():
             raise RuntimeError(f"Draft not found: {draft_path}")
         profile = load_profile(args.profile)
+        if args.target_chars is not None:
+            if args.target_chars <= 0 or "target_chars" not in profile.get("linter_flags", {}):
+                parser.error("--target-chars requires xhs-note and a positive integer")
+            profile["linter_flags"]["target_chars"] = args.target_chars
         sources = discover_sources(draft_path, args.sources)
         forbid_path = Path(args.forbid).expanduser().resolve() if args.forbid else None
         doc, issues = lint_document(draft_path, profile, sources=sources, forbid_path=forbid_path)
@@ -595,7 +610,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         payload = {
             "profile": args.profile,
             "stats": {
-                "chars": len(re.sub(r"\s+", "", doc.raw_body)),
+                "chars": doc.body_chars,
                 "sections": len(doc.headings),
                 "paragraphs": len(doc.paragraphs),
                 "sentences": len(doc.sentences),
