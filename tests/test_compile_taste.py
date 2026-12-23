@@ -78,14 +78,12 @@ def test_cues_and_essay_rule_levels():
     assert "意象复现" in rest.split("## 可选技法")[1]
 
 
-def test_podcast_evidence_is_required_but_delivery_is_optional():
+def test_podcast_keeps_live_delivery_and_checks_personal_history():
     profile = json.loads((ROOT / "profiles/podcast-dialogue.json").read_text(encoding="utf-8"))
     rules = (ROOT / "compiled/rules_podcast-dialogue.md").read_text(encoding="utf-8")
-    hard, rest = rules.split("## 写作偏好")
-    preferred, rest = rest.split("## 可选技法")
-    optional = rest.split("## 自明与精准")[0]
-    for section, key in ((hard, "hard_rules"), (preferred, "preferences"), (optional, "techniques")):
-        assert [line[2:] for line in section.splitlines() if line.startswith("- ")] == profile[key]
-    assert "禁止虚构" in hard and "共同记忆" in hard
-    assert "初步判断" in preferred and "初步判断" not in hard
-    assert "改口" in optional and "分工" in optional
+    hard = rules.split("## 自明与精准")[0]
+    assert [line[2:] for line in hard.splitlines() if line.startswith("- ")] == profile["hard_rules"]
+    by_id = dict(rule.split(" ", 1) for rule in profile["hard_rules"])
+    assert "初步判断" in by_id["P7"] and "改口" in by_id["P8"]
+    assert all(term in by_id["P9"] for term in ("禁止虚构", "共同记忆", "写后核对"))
+    assert "角色分工" not in rules
