@@ -76,3 +76,16 @@ def test_cues_and_essay_rule_levels():
     hard, rest = essay.split("## 写作偏好")
     assert "不补造" in hard and "意象复现" not in hard
     assert "意象复现" in rest.split("## 可选技法")[1]
+
+
+def test_podcast_evidence_is_required_but_delivery_is_optional():
+    profile = json.loads((ROOT / "profiles/podcast-dialogue.json").read_text(encoding="utf-8"))
+    rules = (ROOT / "compiled/rules_podcast-dialogue.md").read_text(encoding="utf-8")
+    hard, rest = rules.split("## 写作偏好")
+    preferred, rest = rest.split("## 可选技法")
+    optional = rest.split("## 自明与精准")[0]
+    for section, key in ((hard, "hard_rules"), (preferred, "preferences"), (optional, "techniques")):
+        assert [line[2:] for line in section.splitlines() if line.startswith("- ")] == profile[key]
+    assert "禁止虚构" in hard and "共同记忆" in hard
+    assert "初步判断" in preferred and "初步判断" not in hard
+    assert "改口" in optional and "分工" in optional

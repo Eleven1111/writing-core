@@ -59,7 +59,7 @@ ln -s /path/to/writing-core ~/.claude/skills/writing-core
 
 ---
 
-See the [three-task writing comparison](evaluations/pr2.md) for drafts, editorial preferences and limitations.
+See the [three-task writing comparison](evaluations/pr2.md) and [podcast blind comparison](evaluations/pr3.md) for drafts, editorial preferences and limitations.
 
 ## CLI & API Reference
 
