@@ -1,1 +1,39 @@
-{"description":"播客双人对谈稿（依据 exemplars/podcast-dialogue.md 两卡：论文对谈播客定版稿样本、硅谷101泓君式提问；框架先行、提问带判断、术语插话讲清，口语可听）。","exemplar":"exemplars/podcast-dialogue.md","gate_b_modes":["B1","B2"],"hard_rules":["P1 框架先行：开场先给框架再给嘉宾与故事，本期答什么、按什么顺序拆，第一分钟给地图；先报作者与证据等级划信任刻度，再给场景。","P2 提问带判断：问题装功课与初步结论，迫使对方确认、纠正或补层，禁中立「您怎么看」滑向公关腔；无事先研究不抄框架形式，提问带判断不变带偏见。","P3 术语插话讲清：术语首现半句括注、一秒解码，讲清立刻回主线，解释作气口非刹车；同一概念全篇只用一个名称。","P4 轮次节奏：长答插短反应作气口，长答短问交替；关键转折反应克制，不强拆长轮垫反应；分歧可留一处不谈拢，豹尾回框架闭环或用问题交还听众，不总结不升华。","P5 口语可听性：一遍听懂为准，长句拆短、年份逐位读、不用分号与悬置破折号；金句力道来自位置，放证据之后是结论口语化，放开头是煽情。","P6 数字与限定口径：数字必带分母、口径与限制（如42字段中24个已撤回被填回16个、67%，明示单场景不外推），汇总数字无公开算法时主动降级；节目纪律优先于 T007「限定不进正文」，限定与「不能怎么读」必须进正文、不可省。"],"id":"podcast-dialogue","linter_flags":{"check_ad_law":false,"check_ai_slop":true,"check_attribution_opener":false,"check_contrast":true,"check_dining_table_jargon":false,"check_forbid_return":true,"check_headings_ai_repeat":false,"check_narrative_jargon":false,"check_placeholders":false,"check_provenance":true,"check_task_leaks":true,"check_time_conflict":true,"check_weak_ending":false,"check_weekday":true,"max_attr_ratio":0.3,"max_contrast":3},"name":"播客对谈稿"}
+{
+  "description": "播客双人对谈稿（依据 exemplars/podcast-dialogue.md 三卡：论文对谈播客定版稿样本、硅谷101泓君式提问、人味儿机制卡；框架先行、提问带判断、术语插话讲清，口语可听）。",
+  "exemplar": "exemplars/podcast-dialogue.md",
+  "gate_b_modes": [
+    "B1",
+    "B2"
+  ],
+  "hard_rules": [
+    "P1 框架先行：开场先给框架再给嘉宾与故事，本期答什么、按什么顺序拆，第一分钟给地图；先报作者与证据等级划信任刻度，再给场景。",
+    "P2 提问带判断：问题装功课与初步结论，迫使对方确认、纠正或补层，禁中立「您怎么看」滑向公关腔；无事先研究不抄框架形式，提问带判断不变带偏见。",
+    "P3 术语插话讲清：术语首现半句括注、一秒解码，讲清立刻回主线，解释作气口非刹车；同一概念全篇只用一个名称。",
+    "P4 轮次节奏：长答插短反应作气口，长答短问交替；关键转折反应克制，不强拆长轮垫反应；分歧可留一处不谈拢，豹尾回框架闭环或用问题交还听众，不总结不升华。",
+    "P5 口语可听性：一遍听懂为准，长句拆短、年份逐位读、不用分号与悬置破折号；金句力道来自位置，放证据之后是结论口语化，放开头是煽情。",
+    "P6 数字与限定口径：数字必带分母、口径与限制（如42字段中24个已撤回被填回16个、67%，明示单场景不外推），汇总数字无公开算法时主动降级；节目纪律优先于 T007「限定不进正文」，限定与「不能怎么读」必须进正文、不可省。",
+    "P7 人味儿·立场与锚点：主持人先摆自己的初步判断请对方纠正，抽象结论前落一个具体生活锚点或亲历小事；人味儿来自可核查的个人史与真实立场，不来自语气词与口头禅。",
+    "P8 人味儿·反应与不整齐：惊讶、没听懂、改口、笑场必须由内容触发，禁预制反应与均匀撒嗯啊；句子可改口停顿，但每处不整齐须传递信息；两人保留共同记忆与关系感，关键转折反应克制上限不废。",
+    "P9 事实底线：除用户明确授权的虚构内容外，禁止虚构亲历、共同记忆、往期对话或人物关系。P7、P8 和提示中的经历无据时，改用材料中的场景或接续本轮对话。写后核对出处，不把推测的动机写成当事人自述。"
+  ],
+  "id": "podcast-dialogue",
+  "linter_flags": {
+    "check_ad_law": false,
+    "check_ai_slop": true,
+    "check_attribution_opener": false,
+    "check_contrast": true,
+    "check_dining_table_jargon": false,
+    "check_forbid_return": true,
+    "check_headings_ai_repeat": false,
+    "check_narrative_jargon": false,
+    "check_placeholders": false,
+    "check_provenance": true,
+    "check_task_leaks": true,
+    "check_time_conflict": true,
+    "check_weak_ending": false,
+    "check_weekday": true,
+    "max_attr_ratio": 0.3,
+    "max_contrast": 3
+  },
+  "name": "播客对谈稿"
+}
